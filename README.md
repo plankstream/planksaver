@@ -50,6 +50,18 @@ sudo zypper in planksaver
 
 On Slowroll, use `openSUSE_Slowroll` in the address instead. It starts by itself at the next sign-in to Plasma Bigscreen; opening **PlankSaver** from the launcher starts it at once.
 
+### On Kalpa
+
+Kalpa's system is read-only, so packages go in with `transactional-update` and take effect after a restart. Plasma Bigscreen isn't there at first, so it goes in too:
+
+```
+sudo zypper ar -f https://download.opensuse.org/repositories/home:nhaas1234:PlankStream/openSUSE_Tumbleweed/ plank-stream
+sudo transactional-update --continue pkg install plasma6-bigscreen planksaver
+sudo reboot
+```
+
+`--continue` builds on the newest snapshot, so an update Kalpa has installed but not yet started isn't lost. It starts by itself when you sign in to Plasma Bigscreen.
+
 ## Building
 
 Needs Qt 6, KDE Frameworks 6 (CoreAddons, I18n, IdleTime, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt) and [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui). The picture of the day uses Plasma's Picture of the Day wallpaper (kdeplasma-addons) when it's there, at run time.
