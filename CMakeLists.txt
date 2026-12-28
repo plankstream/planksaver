@@ -31,6 +31,10 @@ install(FILES io.github.plankstream.PlankSaver.svg DESTINATION ${KDE_INSTALL_FUL
 install(PROGRAMS data/io.github.plankstream.PlankSaver.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES data/io.github.plankstream.PlankSaver.autostart.desktop DESTINATION ${KDE_INSTALL_AUTOSTARTDIR} RENAME io.github.plankstream.PlankSaver.desktop)
 
+# The Cockpit page, packaged on its own as cockpit-planksaver
+install(FILES cockpit/manifest.json cockpit/index.html cockpit/app.js cockpit/app.css
+        DESTINATION ${KDE_INSTALL_DATADIR}/cockpit/planksaver)
+
 if(EXISTS ${CMAKE_SOURCE_DIR}/po)
     ki18n_install(po)
 endif()

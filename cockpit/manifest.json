@@ -1,0 +1,19 @@
+{
+    "version": 0,
+    "name": "planksaver",
+    "requires": {
+        "cockpit": "300"
+    },
+    "tools": {
+        "index": {
+            "label": "PlankSaver",
+            "order": 72,
+            "docs": [],
+            "keywords": [
+                {
+                    "matches": ["screen saver", "screensaver", "plasma bigscreen", "bigscreen", "tv", "clock", "slideshow", "picture of the day"]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 PlankSaver contributors -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>PlankSaver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="app.css">
+    <script src="../base1/cockpit.js"></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+<div class="page">
+    <header class="page-head">
+        <div>
+            <h1>PlankSaver</h1>
+            <p class="muted">A screen saver for the TV in Plasma Bigscreen: when nothing has been pressed for a while, it
+                shows a clock or pictures, waits while a film is open, and goes away at the first press of the remote.
+                The same choices as its settings on the TV, for the user <strong id="user">…</strong>; each is saved as
+                it's made.</p>
+        </div>
+        <div class="toolbar head-tools">
+            <button id="reload" class="btn">Read again</button>
+        </div>
+    </header>
+
+    <div id="alert" class="alert" hidden><span id="alert-text"></span><button class="link" id="alert-close" aria-label="Close">×</button></div>
+
+    <div id="loading" class="loading">Reading the settings…</div>
+
+    <div id="content" hidden>
+        <section class="card">
+            <h2>Screen saver</h2>
+            <div class="rows" id="status"></div>
+        </section>
+        <section class="card">
+            <h2>When and what</h2>
+            <div class="rows" id="settings"></div>
+        </section>
+    </div>
+</div>
+</body>
+</html>
