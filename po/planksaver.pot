@@ -1,0 +1,235 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the planksaver package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: planksaver\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 16:55-0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: app/main.cpp:30 app/qml/Main.qml:19 app/qml/SettingsPage.qml:78
+#, kde-format
+msgid "PlankSaver"
+msgstr ""
+
+#: app/main.cpp:32
+#, kde-format
+msgid "A screen saver for Plasma Bigscreen"
+msgstr ""
+
+#: app/main.cpp:34
+#, kde-format
+msgid "© 2026 PlankSaver contributors"
+msgstr ""
+
+#: app/main.cpp:35
+#, kde-format
+msgid "Not made by KDE."
+msgstr ""
+
+#: app/main.cpp:45
+#, kde-format
+msgid ""
+"Run in the background, showing the screen saver when nothing is pressed for "
+"a while"
+msgstr ""
+
+#: app/main.cpp:47
+#, kde-format
+msgid "Also outside Plasma Bigscreen"
+msgstr ""
+
+#: app/pictures.cpp:135
+#, kde-format
+msgid "Pictures"
+msgstr ""
+
+#: app/pictures.cpp:137
+#, kde-format
+msgid "Pictures: %1"
+msgstr ""
+
+#: app/qml/Saver.qml:39 app/qml/SettingsPage.qml:106
+#, kde-format
+msgid "Screen saver"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:24
+#, kde-format
+msgid "Bing"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:25
+#, kde-format
+msgid "NASA Astronomy Picture of the Day"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:26
+#, kde-format
+msgid "Wikimedia Commons"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:27
+#, kde-format
+msgid "Flickr"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:28
+#, kde-format
+msgid "Simon Stålenhag"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:84
+#, kde-format
+msgid ""
+"When nothing has been pressed for a while, the TV shows a clock or pictures. "
+"It waits while a film is open, and the first press of the remote takes it "
+"away."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:95
+#, kde-format
+msgid "Show it now"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:96
+#, kde-format
+msgid "Any key takes it away again"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:97
+#, kde-format
+msgid "Starting the part that shows it…"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:98
+#, kde-format
+msgid "It starts by itself only in Plasma Bigscreen"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:116
+#, kde-format
+msgid "Starts after"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:117 app/qml/SettingsPage.qml:174
+#, kde-format
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/SettingsPage.qml:126
+#, kde-format
+msgid "Shows"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:127
+#, kde-format
+msgid "A clock"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:127
+#, kde-format
+msgid "The picture of the day"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:127
+#, kde-format
+msgid "Pictures from a folder"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:137
+#, kde-format
+msgid "Picture of the day from"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:145
+#, kde-format
+msgid ""
+"The picture of the day needs Plasma's Picture of the Day wallpaper (the "
+"kdeplasma6-addons package). Until then, the clock shows."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:155
+#, kde-format
+msgid "Folder"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:156
+#, kde-format
+msgid "Another folder…"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:173
+#, kde-format
+msgid "Each picture shows for"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:174
+#, kde-format
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/SettingsPage.qml:184
+#, kde-format
+msgid "Clock on the pictures"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:192 app/qml/SettingsPage.qml:201
+#, kde-format
+msgid "Language"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:197
+#, kde-format
+msgctxt "@item:inlistbox language"
+msgid "System language"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:207
+#, kde-format
+msgid ""
+"To add a language, put its translation (such as de.po) in %1 and restart "
+"PlankSaver. The screen saver changes from the next sign-in."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:216
+#, kde-format
+msgid "Restart to change the language"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:224
+#, kde-format
+msgid "Done"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:225
+#, kde-format
+msgid "Your choices are saved as you make them."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:233
+#, kde-format
+msgid "Another folder"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:249
+#, kde-format
+msgid ""
+"The folder's full path on this computer, such as a network share mounted at /"
+"mnt/photos. Its folders inside are included."
+msgstr ""

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=PlankSaver
+GenericName=Screen Saver for the TV
+Comment=Show a clock or pictures on the TV in Plasma Bigscreen when nothing is pressed for a while
+Exec=planksaver
+Icon=io.github.plankstream.PlankSaver
+Type=Application
+Terminal=false
+Categories=Qt;KDE;Settings;
+Keywords=screen saver;screensaver;clock;slideshow;picture of the day;Bigscreen;TV;

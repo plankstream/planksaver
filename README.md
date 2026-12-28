@@ -1,0 +1,84 @@
+# PlankSaver
+
+A screen saver for the TV in [Plasma Bigscreen](https://plasma-bigscreen.org), which has none: after a while with nothing pressed, the screen just stays as it is until it turns off. PlankSaver shows a clock, the picture of the day or pictures from a folder instead. It waits while a film is open, and the first press of the remote takes it away without doing anything else.
+
+Not made by KDE.
+
+Written with the assistance of Claude, an AI model by Anthropic.
+
+## How it works
+
+- A small part runs in the background in Plasma Bigscreen. After the chosen minutes with nothing pressed (10 by default), it covers the screen.
+- It doesn't come on while something keeps the screen on, as video players do while a film is open (paused too). It looks again every 30 seconds, and comes on once the film is closed, if still nothing has been pressed. If a film starts while it shows, as from a phone, it goes away.
+- The first key on the remote (or the keyboard, or moving the mouse) takes it away. That key does nothing else, so it can't start or stop anything by accident.
+- Plasma's own power settings still turn the screen off later; the screen saver shows until then.
+
+What it shows:
+
+| | |
+|---|---|
+| A clock | The time and date, large, on black. It moves to a new place each minute, so nothing stays long enough on one spot to mark the screen. |
+| The picture of the day | Today's picture from Bing, NASA's Astronomy Picture of the Day, Wikimedia Commons, Flickr or Simon Stålenhag, with its title and who took it. It comes through Plasma's Picture of the Day wallpaper, so it needs the `kdeplasma6-addons` package; the clock shows until then, and when no picture can be had. |
+| Pictures from a folder | The pictures in a folder and its folders inside, in a shuffled order, each fading into the next and drawing slowly closer. Drives and network shares mounted on the computer work too. |
+
+A small clock can show over the pictures.
+
+## Settings
+
+Open **PlankSaver** from the launcher.
+
+| Setting | |
+|---|---|
+| Show it now | Shows the screen saver at once; any key takes it away |
+| Screen saver | On or off |
+| Starts after | 5, 10, 15, 30 or 60 minutes with nothing pressed |
+| Shows | A clock, the picture of the day, or pictures from a folder |
+| Picture of the day from | Where today's picture comes from |
+| Folder | Pictures, a folder inside it, a mounted drive or share, or another folder typed in |
+| Each picture shows for | 10 or 30 seconds, or 1 or 5 minutes |
+| Clock on the pictures | A small clock in the corner over the pictures |
+
+The choices are kept in `~/.config/planksaverrc`.
+
+## Installing on openSUSE
+
+```
+sudo zypper ar -f https://download.opensuse.org/repositories/home:nhaas1234:PlankStream/openSUSE_Tumbleweed/ plank-stream
+sudo zypper ref
+sudo zypper in planksaver
+```
+
+On Slowroll, use `openSUSE_Slowroll` in the address instead. It starts by itself at the next sign-in to Plasma Bigscreen; opening **PlankSaver** from the launcher starts it at once.
+
+## Building
+
+Needs Qt 6, KDE Frameworks 6 (CoreAddons, I18n, IdleTime, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt) and [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui). The picture of the day uses Plasma's Picture of the Day wallpaper (kdeplasma-addons) when it's there, at run time.
+
+```
+cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+sudo cmake --install build
+```
+
+## Languages
+
+PlankSaver is in English. In the settings, **Language** chooses the language, or follows the system's. It changes after a restart, which the setting offers.
+
+### Adding a language
+
+No building needed:
+
+1. Copy the template, [`po/planksaver.pot`](po/planksaver.pot), and name it for the language: `de.po`, `es.po`, `pt_BR.po` and so on. A translation tool such as Lokalize or Poedit can start one from the template too.
+2. Translate what you like. Lines left empty show in English.
+3. Put the file in `~/.local/share/planksaver/translations/` (for everyone on the computer: `/usr/share/planksaver/translations/`).
+4. Restart PlankSaver. The language is in the list; choose it.
+
+PlankSaver compiles the file itself at start-up, so gettext's tools aren't needed. Compiled `.mo` files work as well.
+
+To share a translation, send the `.po` file or open a pull request adding it as `po/LANG/planksaver.po`. When the text changes, `po/update.sh` refreshes the template and every translation from the source.
+
+The screen saver picks up a new language at the next sign-in, as it runs in the background.
+
+## Licence
+
+GPL-2.0-or-later. The metadata and icon are CC0-1.0.

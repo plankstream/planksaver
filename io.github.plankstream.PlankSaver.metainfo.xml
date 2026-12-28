@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 PlankSaver contributors -->
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.plankstream.PlankSaver</id>
+  <launchable type="desktop-id">io.github.plankstream.PlankSaver.desktop</launchable>
+  <name>PlankSaver</name>
+  <summary>A screen saver for the TV in Plasma Bigscreen</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <description>
+    <p>When nothing has been pressed for a while, PlankSaver shows a clock, the picture of the day or
+    pictures from a folder on the TV in Plasma Bigscreen. It waits while a film is open, and the first press
+    of the remote takes it away without doing anything else.</p>
+    <p>Not made by KDE.</p>
+  </description>
+  <url type="homepage">https://github.com/plankstream/planksaver</url>
+  <url type="bugtracker">https://github.com/plankstream/planksaver/issues</url>
+  <developer id="io.github.plankstream">
+    <name>PlankSaver contributors</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-27"/>
+  </releases>
+</component>
