@@ -21,6 +21,7 @@ public:
         Clock = 0,
         PictureOfTheDay = 1,
         Folder = 2,
+        Fireplace = 3,
     };
     Q_ENUM(Source)
 

@@ -9,8 +9,8 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
   <description>
-    <p>When nothing has been pressed for a while, PlankSaver shows a clock, the picture of the day or
-    pictures from a folder on the TV in Plasma Bigscreen. It waits while a film is open, and the first press
+    <p>When nothing has been pressed for a while, PlankSaver shows a clock, the picture of the day,
+    pictures from a folder or a fireplace on the TV in Plasma Bigscreen. It waits while a film is open, and the first press
     of the remote takes it away without doing anything else.</p>
     <p>Not made by KDE.</p>
   </description>

@@ -124,7 +124,7 @@ BigscreenUI.ScrollablePage {
             enabled: Config.enabled
             icon.name: "view-preview"
             text: i18n("Shows")
-            model: [i18n("A clock"), i18n("The picture of the day"), i18n("Pictures from a folder")]
+            model: [i18n("A clock"), i18n("The picture of the day"), i18n("Pictures from a folder"), i18n("A fireplace")]
             currentIndex: Config.source
             onActivated: index => Config.source = index
         }
@@ -181,7 +181,7 @@ BigscreenUI.ScrollablePage {
             visible: Config.source !== Config.Clock
             enabled: Config.enabled
             icon.name: "clock"
-            text: i18n("Clock on the pictures")
+            text: Config.source === Config.Fireplace ? i18n("Clock by the fire") : i18n("Clock on the pictures")
             checked: Config.clockOnPictures
             onToggled: Config.clockOnPictures = checked
         }

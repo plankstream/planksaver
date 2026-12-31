@@ -197,7 +197,7 @@ async function render() {
         buttonRow({ title: "Show it now", description: "Shows the screen saver on the TV at once; any key on the remote takes it away",
                     label: "Show", disabled: !isRunning, onClick: showNow }));
 
-    const source = number("Source", 1, 0, 2);
+    const source = number("Source", 1, 0, 3);
     const enabled = value("Enabled", "true") !== "false";
     const folder = value("Folder", "") || picturesFolder;
     const minutes = m => m === 1 ? "1 minute" : `${m} minutes`;
@@ -210,7 +210,7 @@ async function render() {
         selectRow({ title: "Starts after", description: "With nothing pressed on the remote, keyboard or mouse",
                     options: [...new Set([1, 5, 10, 15, 30, 60, number("Minutes", 10, 1, 240)])].sort((a, b) => a - b).map(m => [m, minutes(m)]),
                     selected: number("Minutes", 10, 1, 240), onChange: m => save("Minutes", m) }),
-        selectRow({ title: "Shows", options: [[0, "A clock"], [1, "The picture of the day"], [2, "Pictures from a folder"]],
+        selectRow({ title: "Shows", options: [[0, "A clock"], [1, "The picture of the day"], [2, "Pictures from a folder"], [3, "A fireplace"]],
                     selected: source, onChange: s => rerender("Source", s) }),
         source === 1 ? selectRow({ title: "Picture of the day from",
                     description: pictureOfTheDay ? "Today's picture, with its title and who took it"
@@ -233,7 +233,7 @@ async function render() {
         source === 2 ? element("datalist", { id: "folders" }, folders.map(f => element("option", { value: f }))) : null,
         source === 2 ? selectRow({ title: "Each picture shows for", options: [10, 30, 60, 300].map(s => [s, seconds(s)]),
                     selected: number("PictureSeconds", 30, 5, 3600), onChange: s => save("PictureSeconds", s) }) : null,
-        source !== 0 ? switchRow({ title: "Clock on the pictures", description: "A small clock in the bottom right corner",
+        source !== 0 ? switchRow({ title: source === 3 ? "Clock by the fire" : "Clock on the pictures", description: "A small clock in the bottom right corner",
                     checked: value("ClockOnPictures", "true") !== "false", onChange: on => save("ClockOnPictures", on ? "true" : "false") }) : null,
     ].filter(Boolean));
 }

@@ -7,7 +7,7 @@ import QtQuick.Window
 import io.github.plankstream.planksaver
 
 // The background part: when nothing has been pressed for a while, covers the screen with the clock, the
-// picture of the day or pictures from a folder. The first key, or moving the mouse, takes it away, and
+// picture of the day, pictures from a folder or a fireplace. The first key, or moving the mouse, takes it away, and
 // that key does nothing else.
 Window {
     id: root
@@ -100,6 +100,8 @@ Window {
                 return "qrc:/potd/PictureOfTheDay.qml";
             case Config.Folder:
                 return Qt.resolvedUrl("FolderShow.qml");
+            case Config.Fireplace:
+                return Qt.resolvedUrl("Fireplace.qml");
             }
             return "";
         }

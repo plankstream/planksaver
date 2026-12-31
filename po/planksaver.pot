@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planksaver\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:55-0800\n"
+"POT-Creation-Date: 2026-12-30 20:35-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,6 +150,11 @@ msgstr ""
 msgid "Pictures from a folder"
 msgstr ""
 
+#: app/qml/SettingsPage.qml:127
+#, kde-format
+msgid "A fireplace"
+msgstr ""
+
 #: app/qml/SettingsPage.qml:137
 #, kde-format
 msgid "Picture of the day from"
@@ -183,6 +188,11 @@ msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] ""
 msgstr[1] ""
+
+#: app/qml/SettingsPage.qml:184
+#, kde-format
+msgid "Clock by the fire"
+msgstr ""
 
 #: app/qml/SettingsPage.qml:184
 #, kde-format

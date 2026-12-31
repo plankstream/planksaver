@@ -1,6 +1,6 @@
 # PlankSaver
 
-A screen saver for the TV in [Plasma Bigscreen](https://plasma-bigscreen.org), which has none: after a while with nothing pressed, the screen just stays as it is until it turns off. PlankSaver shows a clock, the picture of the day or pictures from a folder instead. It waits while a film is open, and the first press of the remote takes it away without doing anything else.
+A screen saver for the TV in [Plasma Bigscreen](https://plasma-bigscreen.org), which has none: after a while with nothing pressed, the screen just stays as it is until it turns off. PlankSaver shows a clock, the picture of the day, pictures from a folder or a fireplace instead. It waits while a film is open, and the first press of the remote takes it away without doing anything else.
 
 Not made by KDE.
 
@@ -20,8 +20,9 @@ What it shows:
 | A clock | The time and date, large, on black. It moves to a new place each minute, so nothing stays long enough on one spot to mark the screen. |
 | The picture of the day | Today's picture from Bing, NASA's Astronomy Picture of the Day, Wikimedia Commons, Flickr or Simon Stålenhag, with its title and who took it. It comes through Plasma's Picture of the Day wallpaper, so it needs the `kdeplasma6-addons` package; the clock shows until then, and when no picture can be had. |
 | Pictures from a folder | The pictures in a folder and its folders inside, in a shuffled order, each fading into the next and drawing slowly closer. Drives and network shares mounted on the computer work too. |
+| A fireplace | A fire burning in a brick fireplace: flames rising from the logs, glowing coals, sparks now and then, and the bricks flickering in its light. The flames are drawn by the computer's graphics chip as it goes, so they never repeat. |
 
-A small clock can show over the pictures.
+A small clock can show over the pictures, or by the fire.
 
 ## Settings
 
@@ -32,11 +33,11 @@ Open **PlankSaver** from the launcher.
 | Show it now | Shows the screen saver at once; any key takes it away |
 | Screen saver | On or off |
 | Starts after | 5, 10, 15, 30 or 60 minutes with nothing pressed |
-| Shows | A clock, the picture of the day, or pictures from a folder |
+| Shows | A clock, the picture of the day, pictures from a folder, or a fireplace |
 | Picture of the day from | Where today's picture comes from |
 | Folder | Pictures, a folder inside it, a mounted drive or share, or another folder typed in |
 | Each picture shows for | 10 or 30 seconds, or 1 or 5 minutes |
-| Clock on the pictures | A small clock in the corner over the pictures |
+| Clock on the pictures (Clock by the fire) | A small clock in the corner over the pictures or the fire |
 
 The choices are kept in `~/.config/planksaverrc`.
 
@@ -64,7 +65,7 @@ sudo reboot
 
 ## Building
 
-Needs Qt 6, KDE Frameworks 6 (CoreAddons, I18n, IdleTime, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt) and [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui). The picture of the day uses Plasma's Picture of the Day wallpaper (kdeplasma-addons) when it's there, at run time.
+Needs Qt 6 (with Qt Shader Tools to build), KDE Frameworks 6 (CoreAddons, I18n, IdleTime, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt) and [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui). The picture of the day uses Plasma's Picture of the Day wallpaper (kdeplasma-addons) when it's there, at run time.
 
 ```
 cmake -B build -DCMAKE_INSTALL_PREFIX=/usr

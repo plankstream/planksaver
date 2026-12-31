@@ -24,6 +24,7 @@ ecm_add_qml_module(planksaver
 
 ecm_target_qml_sources(planksaver SOURCES
     qml/Clock.qml
+    qml/Fireplace.qml
     qml/FolderShow.qml
     qml/Main.qml
     qml/Saver.qml
@@ -35,6 +36,22 @@ ecm_target_qml_sources(planksaver SOURCES
 qt_add_resources(planksaver "potd"
     PREFIX "/"
     FILES potd/PictureOfTheDay.qml
+)
+
+# The fireplace: its pictures, and the flames, drawn by the graphics chip
+qt_add_resources(planksaver "fireplace"
+    PREFIX "/"
+    FILES
+        fireplace/bricks.svg
+        fireplace/light.svg
+        fireplace/logs.svg
+        fireplace/logs-glow.svg
+        fireplace/coals.svg
+        fireplace/coals-glow.svg
+)
+qt_add_shaders(planksaver "fireplace-shaders"
+    PREFIX "/"
+    FILES fireplace/fire.frag
 )
 
 qt_add_resources(planksaver "icon"

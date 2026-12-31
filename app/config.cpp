@@ -86,7 +86,7 @@ void Config::setMinutes(int value)
 
 Config::Source Config::source() const
 {
-    return Source(qBound(0, m_settings.value(u"Saver/Source"_s, int(PictureOfTheDay)).toInt(), 2));
+    return Source(qBound(0, m_settings.value(u"Saver/Source"_s, int(PictureOfTheDay)).toInt(), 3));
 }
 
 void Config::setSource(Source value)
