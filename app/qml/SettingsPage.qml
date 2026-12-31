@@ -45,6 +45,28 @@ BigscreenUI.ScrollablePage {
         id: folderLister
     }
 
+    // For finding a town, or Home Assistant's weather entities
+    Weather {
+        id: weather
+
+        onPlacesFound: (places, error) => {
+            placeDialog.places = places;
+            placeDialog.problem = error.length > 0 ? error : places.length === 0 ? i18n("No town by that name. Try another spelling.") : "";
+            placeDialog.searching = false;
+        }
+        onEntitiesFound: (entities, error) => {
+            root.entities = entities;
+            root.entitiesProblem = error;
+        }
+    }
+    property var entities: []
+    property string entitiesProblem
+
+    // Only to tell whether Plank Stream is signed in
+    MediaServer {
+        id: mediaServer
+    }
+
     background: BigscreenUI.AmbientBackground {}
 
     // Choices are saved as they're made, so Back (Esc, or the remote's Back button) just closes it
@@ -124,7 +146,7 @@ BigscreenUI.ScrollablePage {
             enabled: Config.enabled
             icon.name: "view-preview"
             text: i18n("Shows")
-            model: [i18n("A clock"), i18n("The picture of the day"), i18n("Pictures from a folder"), i18n("A fireplace")]
+            model: [i18n("A clock"), i18n("The picture of the day"), i18n("Pictures from a folder"), i18n("A fireplace"), i18n("Waves, with the time, weather and media server")]
             currentIndex: Config.source
             onActivated: index => Config.source = index
         }
@@ -175,10 +197,86 @@ BigscreenUI.ScrollablePage {
             currentIndex: Math.max(0, choices.indexOf(Config.pictureSeconds))
             onActivated: index => Config.pictureSeconds = choices[index]
         }
+        BigscreenUI.ComboBoxDelegate {
+            readonly property var choices: ["openmeteo", "homeassistant"]
+            Layout.fillWidth: true
+            smallDescription: false
+            visible: Config.source === Config.Waves
+            enabled: Config.enabled
+            icon.name: "weather-few-clouds"
+            text: i18n("Weather from")
+            model: [i18n("Open-Meteo (free, no account)"), i18n("Home Assistant")]
+            currentIndex: Math.max(0, choices.indexOf(Config.weatherSource))
+            onActivated: index => {
+                Config.weatherSource = choices[index];
+                if (choices[index] === "homeassistant") {
+                    weather.findEntities();
+                }
+            }
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            smallDescription: false
+            visible: Config.source === Config.Waves && Config.weatherSource === "openmeteo"
+            enabled: Config.enabled
+            icon.name: "mark-location"
+            text: i18n("Town")
+            description: Config.weatherPlace.length > 0 ? Config.weatherPlace : i18n("Not chosen yet")
+            onClicked: placeDialog.open()
+        }
+        BigscreenUI.ComboBoxDelegate {
+            readonly property var choices: ["auto", "celsius", "fahrenheit"]
+            Layout.fillWidth: true
+            smallDescription: false
+            visible: Config.source === Config.Waves && Config.weatherSource === "openmeteo"
+            enabled: Config.enabled
+            icon.name: "temperature-normal"
+            text: i18n("Temperatures in")
+            model: [i18n("Automatic, from the region"), i18n("Celsius"), i18n("Fahrenheit")]
+            currentIndex: Math.max(0, choices.indexOf(Config.weatherUnits))
+            onActivated: index => Config.weatherUnits = choices[index]
+        }
+        BigscreenUI.ComboBoxDelegate {
+            Layout.fillWidth: true
+            smallDescription: false
+            visible: Config.source === Config.Waves && Config.weatherSource === "homeassistant" && weather.homeAssistantSignedIn
+            enabled: Config.enabled && root.entities.length > 0
+            icon.name: "go-home"
+            text: i18n("Weather entity")
+            // The chosen one stays in the list while Home Assistant is being asked
+            readonly property var choices: root.entities.length > 0 || Config.weatherEntity.length === 0 ? root.entities
+                : [{ id: Config.weatherEntity, name: Config.weatherEntity }]
+            model: choices.map(item => item.name)
+            currentIndex: Math.max(0, choices.findIndex(item => item.id === Config.weatherEntity))
+            onActivated: index => Config.weatherEntity = choices[index].id
+            Component.onCompleted: {
+                if (Config.source === Config.Waves && Config.weatherSource === "homeassistant" && weather.homeAssistantSignedIn) {
+                    weather.findEntities();
+                }
+            }
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            visible: Config.source === Config.Waves && Config.weatherSource === "homeassistant"
+                     && (!weather.homeAssistantSignedIn || root.entitiesProblem.length > 0 || (root.entities.length === 0 && Config.weatherEntity.length === 0))
+            text: !weather.homeAssistantSignedIn ? i18n("PlankSaver uses PlankSecurity's sign-in to Home Assistant. Sign in there first, then come back here.")
+                : root.entitiesProblem.length > 0 ? root.entitiesProblem
+                : i18n("Looking for weather entities in Home Assistant…")
+            color: Kirigami.Theme.neutralTextColor
+            wrapMode: Text.Wrap
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            visible: Config.source === Config.Waves
+            text: mediaServer.signedIn ? i18n("What's new and what you watched last come from %1, using Plank Stream's sign-in.", mediaServer.serverName.length > 0 ? mediaServer.serverName : i18n("your media server"))
+                : i18n("To see what's new and what you watched last, sign in to your media server in Plank Stream's settings.")
+            color: Kirigami.Theme.disabledTextColor
+            wrapMode: Text.Wrap
+        }
         BigscreenUI.SwitchDelegate {
             Layout.fillWidth: true
             smallDescription: false
-            visible: Config.source !== Config.Clock
+            visible: Config.source !== Config.Clock && Config.source !== Config.Waves
             enabled: Config.enabled
             icon.name: "clock"
             text: Config.source === Config.Fireplace ? i18n("Clock by the fire") : i18n("Clock on the pictures")
@@ -255,6 +353,78 @@ BigscreenUI.ScrollablePage {
                 placeholderText: "/mnt/photos"
                 inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
                 onAccepted: folderDialog.accept()
+            }
+        }
+    }
+
+    BigscreenUI.Dialog {
+        id: placeDialog
+
+        property var places: []
+        property string problem
+        property bool searching: false
+
+        function search(): void {
+            if (placeField.text.trim().length === 0) {
+                return;
+            }
+            searching = true;
+            problem = "";
+            weather.findPlaces(placeField.text);
+        }
+
+        title: i18n("Your town")
+        openFocusItem: placeField
+        standardButtons: T.Dialog.Cancel
+
+        onAboutToShow: {
+            placeField.text = "";
+            places = [];
+            problem = "";
+        }
+
+        ColumnLayout {
+            spacing: Kirigami.Units.largeSpacing
+
+            BigscreenUI.Label {
+                Layout.fillWidth: true
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 30
+                text: i18n("Type the name of your town or city, then pick it from the list. The weather comes from Open-Meteo, which is told only where the town is.")
+                wrapMode: Text.Wrap
+            }
+            BigscreenUI.TextField {
+                id: placeField
+                Layout.fillWidth: true
+                placeholderText: i18n("Town or city")
+                inputMethodHints: Qt.ImhNoPredictiveText
+                onAccepted: placeDialog.search()
+                KeyNavigation.down: placeList.count > 0 ? placeList.itemAt(0) : null
+            }
+            BigscreenUI.Label {
+                Layout.fillWidth: true
+                visible: placeDialog.searching || placeDialog.problem.length > 0
+                text: placeDialog.searching ? i18n("Looking…") : placeDialog.problem
+                color: placeDialog.searching ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.neutralTextColor
+                wrapMode: Text.Wrap
+            }
+            Repeater {
+                id: placeList
+                model: placeDialog.places
+                delegate: BigscreenUI.ButtonDelegate {
+                    required property var modelData
+                    required property int index
+                    Layout.fillWidth: true
+                    smallDescription: false
+                    icon.name: "mark-location"
+                    text: modelData.name
+                    description: modelData.detail
+                    KeyNavigation.up: index > 0 ? placeList.itemAt(index - 1) : placeField
+                    KeyNavigation.down: index + 1 < placeList.count ? placeList.itemAt(index + 1) : null
+                    onClicked: {
+                        Config.setWeatherPlace(modelData.name, modelData.latitude, modelData.longitude);
+                        placeDialog.close();
+                    }
+                }
             }
         }
     }

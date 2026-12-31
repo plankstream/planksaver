@@ -22,6 +22,7 @@ public:
         PictureOfTheDay = 1,
         Folder = 2,
         Fireplace = 3,
+        Waves = 4,
     };
     Q_ENUM(Source)
 
@@ -40,6 +41,14 @@ private:
     Q_PROPERTY(int pictureSeconds READ pictureSeconds WRITE setPictureSeconds NOTIFY changed)
     // A small clock over the pictures
     Q_PROPERTY(bool clockOnPictures READ clockOnPictures WRITE setClockOnPictures NOTIFY changed)
+    // Where the weather in Waves comes from: openmeteo or homeassistant
+    Q_PROPERTY(QString weatherSource READ weatherSource WRITE setWeatherSource NOTIFY changed)
+    // The town for Open-Meteo, as shown
+    Q_PROPERTY(QString weatherPlace READ weatherPlace NOTIFY changed)
+    // Temperatures in auto (from the language and region), celsius or fahrenheit, for Open-Meteo
+    Q_PROPERTY(QString weatherUnits READ weatherUnits WRITE setWeatherUnits NOTIFY changed)
+    // Home Assistant's weather entity, such as weather.forecast_home
+    Q_PROPERTY(QString weatherEntity READ weatherEntity WRITE setWeatherEntity NOTIFY changed)
     // Whether this is Plasma Bigscreen
     Q_PROPERTY(bool bigscreenSession READ bigscreenSession CONSTANT)
 
@@ -60,6 +69,20 @@ public:
     void setPictureSeconds(int value);
     bool clockOnPictures() const;
     void setClockOnPictures(bool value);
+    QString weatherSource() const;
+    void setWeatherSource(const QString &value);
+    QString weatherPlace() const;
+    double weatherLatitude() const;
+    double weatherLongitude() const;
+    bool hasWeatherPlace() const;
+    // The town and where it is, saved together
+    Q_INVOKABLE void setWeatherPlace(const QString &name, double latitude, double longitude);
+    QString weatherUnits() const;
+    void setWeatherUnits(const QString &value);
+    QString weatherEntity() const;
+    void setWeatherEntity(const QString &value);
+    // All the weather choices in one string, to tell when one has changed
+    QString weatherSettings() const;
     bool bigscreenSession() const;
 
 Q_SIGNALS:

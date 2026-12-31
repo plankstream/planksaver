@@ -1,6 +1,6 @@
 # PlankSaver
 
-A screen saver for the TV in [Plasma Bigscreen](https://plasma-bigscreen.org), which has none: after a while with nothing pressed, the screen just stays as it is until it turns off. PlankSaver shows a clock, the picture of the day, pictures from a folder or a fireplace instead. It waits while a film is open, and the first press of the remote takes it away without doing anything else.
+A screen saver for the TV in [Plasma Bigscreen](https://plasma-bigscreen.org), which has none: after a while with nothing pressed, the screen just stays as it is until it turns off. PlankSaver shows a clock, the picture of the day, pictures from a folder, a fireplace, or waves of light with the time, the weather and what's on your media server instead. It waits while a film is open, and the first press of the remote takes it away without doing anything else.
 
 Not made by KDE.
 
@@ -21,8 +21,14 @@ What it shows:
 | The picture of the day | Today's picture from Bing, NASA's Astronomy Picture of the Day, Wikimedia Commons, Flickr or Simon Stålenhag, with its title and who took it. It comes through Plasma's Picture of the Day wallpaper, so it needs the `kdeplasma6-addons` package; the clock shows until then, and when no picture can be had. |
 | Pictures from a folder | The pictures in a folder and its folders inside, in a shuffled order, each fading into the next and drawing slowly closer. Drives and network shares mounted on the computer work too. |
 | A fireplace | A fire burning in a brick fireplace: flames rising from the logs, glowing coals, sparks now and then, and the bricks flickering in its light. The flames are drawn by the computer's graphics chip as it goes, so they never repeat. |
+| Waves | Rows of glowing dots on a sheet that ripples slowly, lit like folds of cloth, with four boxes across the screen: the time and date, the weather now, what's newest on your Jellyfin server and what was watched last. The boxes shift a little each minute, so they don't mark the screen. |
 
 A small clock can show over the pictures, or by the fire.
+
+### Waves: where the boxes get their news
+
+- **The weather** comes from [Open-Meteo](https://open-meteo.com), which is free and needs no account: pick your town in the settings, and it's asked every half hour, told only where the town is. Or it comes from a weather entity in Home Assistant, using the sign-in [PlankSecurity](https://github.com/plankstream/planksecurity) keeps on the TV, so nothing has to be signed in twice.
+- **Newest and last watched** come from your Jellyfin server, using the sign-in [Plank Stream](https://github.com/plankstream/plank-stream) keeps (its Media Server settings). PlankSaver only asks; it never marks anything as played. An episode shows its show's poster, and something not finished shows how far it got.
 
 ## Settings
 
@@ -33,11 +39,15 @@ Open **PlankSaver** from the launcher.
 | Show it now | Shows the screen saver at once; any key takes it away |
 | Screen saver | On or off |
 | Starts after | 5, 10, 15, 30 or 60 minutes with nothing pressed |
-| Shows | A clock, the picture of the day, pictures from a folder, or a fireplace |
+| Shows | A clock, the picture of the day, pictures from a folder, a fireplace, or waves with the time, weather and media server |
 | Picture of the day from | Where today's picture comes from |
 | Folder | Pictures, a folder inside it, a mounted drive or share, or another folder typed in |
 | Each picture shows for | 10 or 30 seconds, or 1 or 5 minutes |
 | Clock on the pictures (Clock by the fire) | A small clock in the corner over the pictures or the fire |
+| Weather from | For waves: Open-Meteo, or Home Assistant |
+| Town | For Open-Meteo: type the name and pick it from the list |
+| Temperatures in | For Open-Meteo: from the region, Celsius or Fahrenheit |
+| Weather entity | For Home Assistant: one of its weather entities |
 
 The choices are kept in `~/.config/planksaverrc`.
 

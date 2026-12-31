@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planksaver\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 20:35-0800\n"
+"POT-Creation-Date: 2026-12-30 22:39-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: app/main.cpp:30 app/qml/Main.qml:19 app/qml/SettingsPage.qml:78
+#: app/main.cpp:30 app/qml/Main.qml:19 app/qml/SettingsPage.qml:100
 #, kde-format
 msgid "PlankSaver"
 msgstr ""
@@ -50,6 +50,76 @@ msgstr ""
 msgid "Also outside Plasma Bigscreen"
 msgstr ""
 
+#: app/mediaserver.cpp:40
+#, kde-format
+msgid "Watched today"
+msgstr ""
+
+#: app/mediaserver.cpp:40
+#, kde-format
+msgid "Added today"
+msgstr ""
+
+#: app/mediaserver.cpp:43
+#, kde-format
+msgid "Watched yesterday"
+msgstr ""
+
+#: app/mediaserver.cpp:43
+#, kde-format
+msgid "Added yesterday"
+msgstr ""
+
+#: app/mediaserver.cpp:46
+#, kde-format
+msgid "Watched %1 day ago"
+msgid_plural "Watched %1 days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/mediaserver.cpp:46
+#, kde-format
+msgid "Added %1 day ago"
+msgid_plural "Added %1 days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/mediaserver.cpp:49
+#, kde-format
+msgid "Watched %1"
+msgstr ""
+
+#: app/mediaserver.cpp:49
+#, kde-format
+msgid "Added %1"
+msgstr ""
+
+#: app/mediaserver.cpp:115
+#, kde-format
+msgctxt "season, episode and its name, such as S2 E5 · The Return"
+msgid "S%1 E%2 · %3"
+msgstr ""
+
+#: app/net.cpp:42
+#, kde-format
+msgid "Can't reach %1."
+msgstr ""
+
+#: app/net.cpp:46
+#, kde-format
+msgid "%1 no longer accepts the sign-in."
+msgstr ""
+
+#: app/net.cpp:50
+#, kde-format
+msgid "%1 answered with an error (%2)."
+msgstr ""
+
+#: app/net.cpp:56
+#, kde-format
+msgid "%1 gave an answer that can't be read."
+msgstr ""
+
 #: app/pictures.cpp:135
 #, kde-format
 msgid "Pictures"
@@ -60,7 +130,7 @@ msgstr ""
 msgid "Pictures: %1"
 msgstr ""
 
-#: app/qml/Saver.qml:39 app/qml/SettingsPage.qml:106
+#: app/qml/Saver.qml:40 app/qml/SettingsPage.qml:128
 #, kde-format
 msgid "Screen saver"
 msgstr ""
@@ -90,7 +160,12 @@ msgstr ""
 msgid "Simon Stålenhag"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:84
+#: app/qml/SettingsPage.qml:54
+#, kde-format
+msgid "No town by that name. Try another spelling."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:106
 #, kde-format
 msgid ""
 "When nothing has been pressed for a while, the TV shows a clock or pictures. "
@@ -98,148 +173,460 @@ msgid ""
 "away."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:95
+#: app/qml/SettingsPage.qml:117
 #, kde-format
 msgid "Show it now"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:96
+#: app/qml/SettingsPage.qml:118
 #, kde-format
 msgid "Any key takes it away again"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:97
+#: app/qml/SettingsPage.qml:119
 #, kde-format
 msgid "Starting the part that shows it…"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:98
+#: app/qml/SettingsPage.qml:120
 #, kde-format
 msgid "It starts by itself only in Plasma Bigscreen"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:116
+#: app/qml/SettingsPage.qml:138
 #, kde-format
 msgid "Starts after"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:117 app/qml/SettingsPage.qml:174
+#: app/qml/SettingsPage.qml:139 app/qml/SettingsPage.qml:196
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/qml/SettingsPage.qml:126
+#: app/qml/SettingsPage.qml:148
 #, kde-format
 msgid "Shows"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:127
+#: app/qml/SettingsPage.qml:149
 #, kde-format
 msgid "A clock"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:127
+#: app/qml/SettingsPage.qml:149
 #, kde-format
 msgid "The picture of the day"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:127
+#: app/qml/SettingsPage.qml:149
 #, kde-format
 msgid "Pictures from a folder"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:127
+#: app/qml/SettingsPage.qml:149
 #, kde-format
 msgid "A fireplace"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:137
+#: app/qml/SettingsPage.qml:149
+#, kde-format
+msgid "Waves, with the time, weather and media server"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:159
 #, kde-format
 msgid "Picture of the day from"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:145
+#: app/qml/SettingsPage.qml:167
 #, kde-format
 msgid ""
 "The picture of the day needs Plasma's Picture of the Day wallpaper (the "
 "kdeplasma6-addons package). Until then, the clock shows."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:155
+#: app/qml/SettingsPage.qml:177
 #, kde-format
 msgid "Folder"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:156
+#: app/qml/SettingsPage.qml:178
 #, kde-format
 msgid "Another folder…"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:173
+#: app/qml/SettingsPage.qml:195
 #, kde-format
 msgid "Each picture shows for"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:174
+#: app/qml/SettingsPage.qml:196
 #, kde-format
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/qml/SettingsPage.qml:184
+#: app/qml/SettingsPage.qml:207
+#, kde-format
+msgid "Weather from"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:208
+#, kde-format
+msgid "Open-Meteo (free, no account)"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:208
+#, kde-format
+msgid "Home Assistant"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:223
+#, kde-format
+msgid "Town"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:224
+#, kde-format
+msgid "Not chosen yet"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:234
+#, kde-format
+msgid "Temperatures in"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:235
+#, kde-format
+msgid "Automatic, from the region"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:235
+#, kde-format
+msgid "Celsius"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:235
+#, kde-format
+msgid "Fahrenheit"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:245
+#, kde-format
+msgid "Weather entity"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:262
+#, kde-format
+msgid ""
+"PlankSaver uses PlankSecurity's sign-in to Home Assistant. Sign in there "
+"first, then come back here."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:264
+#, kde-format
+msgid "Looking for weather entities in Home Assistant…"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:271
+#, kde-format
+msgid "your media server"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:271
+#, kde-format
+msgid ""
+"What's new and what you watched last come from %1, using Plank Stream's sign-"
+"in."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:272
+#, kde-format
+msgid ""
+"To see what's new and what you watched last, sign in to your media server in "
+"Plank Stream's settings."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:282
 #, kde-format
 msgid "Clock by the fire"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:184
+#: app/qml/SettingsPage.qml:282
 #, kde-format
 msgid "Clock on the pictures"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:192 app/qml/SettingsPage.qml:201
+#: app/qml/SettingsPage.qml:290 app/qml/SettingsPage.qml:299
 #, kde-format
 msgid "Language"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:197
+#: app/qml/SettingsPage.qml:295
 #, kde-format
 msgctxt "@item:inlistbox language"
 msgid "System language"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:207
+#: app/qml/SettingsPage.qml:305
 #, kde-format
 msgid ""
 "To add a language, put its translation (such as de.po) in %1 and restart "
 "PlankSaver. The screen saver changes from the next sign-in."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:216
+#: app/qml/SettingsPage.qml:314
 #, kde-format
 msgid "Restart to change the language"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:224
+#: app/qml/SettingsPage.qml:322
 #, kde-format
 msgid "Done"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:225
+#: app/qml/SettingsPage.qml:323
 #, kde-format
 msgid "Your choices are saved as you make them."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:233
+#: app/qml/SettingsPage.qml:331
 #, kde-format
 msgid "Another folder"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:249
+#: app/qml/SettingsPage.qml:347
 #, kde-format
 msgid ""
 "The folder's full path on this computer, such as a network share mounted at /"
 "mnt/photos. Its folders inside are included."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:376
+#, kde-format
+msgid "Your town"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:392
+#, kde-format
+msgid ""
+"Type the name of your town or city, then pick it from the list. The weather "
+"comes from Open-Meteo, which is told only where the town is."
+msgstr ""
+
+#: app/qml/SettingsPage.qml:398
+#, kde-format
+msgid "Town or city"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:406
+#, kde-format
+msgid "Looking…"
+msgstr ""
+
+#: app/qml/Waves.qml:149
+#, kde-format
+msgid "Weather"
+msgstr ""
+
+#: app/qml/Waves.qml:187
+#, kde-format
+msgctxt "today's highest and lowest temperature"
+msgid "High %1 · Low %2"
+msgstr ""
+
+#: app/qml/Waves.qml:194
+#, kde-format
+msgid "Choose a weather entity in PlankSaver's settings."
+msgstr ""
+
+#: app/qml/Waves.qml:195
+#, kde-format
+msgid ""
+"Sign in to Home Assistant in PlankSecurity, then choose a weather entity in "
+"PlankSaver's settings."
+msgstr ""
+
+#: app/qml/Waves.qml:196
+#, kde-format
+msgid "Choose your town in PlankSaver's settings."
+msgstr ""
+
+#: app/qml/Waves.qml:197
+#, kde-format
+msgid "Getting the weather…"
+msgstr ""
+
+#: app/qml/Waves.qml:203
+#, kde-format
+msgid "New on %1"
+msgstr ""
+
+#: app/qml/Waves.qml:203
+#, kde-format
+msgid "Newest"
+msgstr ""
+
+#: app/qml/Waves.qml:205
+#, kde-format
+msgid "Nothing on the server yet."
+msgstr ""
+
+#: app/qml/Waves.qml:210
+#, kde-format
+msgid "Last watched"
+msgstr ""
+
+#: app/qml/Waves.qml:212
+#, kde-format
+msgid "Nothing watched yet."
+msgstr ""
+
+#: app/qml/Waves.qml:346
+#, kde-format
+msgid "Sign in to your media server in Plank Stream's settings."
+msgstr ""
+
+#: app/weather.cpp:48 app/weather.cpp:111
+#, kde-format
+msgid "Sunny"
+msgstr ""
+
+#: app/weather.cpp:48 app/weather.cpp:99
+#, kde-format
+msgid "Clear"
+msgstr ""
+
+#: app/weather.cpp:50
+#, kde-format
+msgid "Mostly sunny"
+msgstr ""
+
+#: app/weather.cpp:50
+#, kde-format
+msgid "Mostly clear"
+msgstr ""
+
+#: app/weather.cpp:52 app/weather.cpp:106
+#, kde-format
+msgid "Partly cloudy"
+msgstr ""
+
+#: app/weather.cpp:54 app/weather.cpp:100
+#, kde-format
+msgid "Cloudy"
+msgstr ""
+
+#: app/weather.cpp:57 app/weather.cpp:102
+#, kde-format
+msgid "Fog"
+msgstr ""
+
+#: app/weather.cpp:61
+#, kde-format
+msgid "Drizzle"
+msgstr ""
+
+#: app/weather.cpp:66
+#, kde-format
+msgid "Freezing rain"
+msgstr ""
+
+#: app/weather.cpp:69 app/weather.cpp:108
+#, kde-format
+msgid "Rain"
+msgstr ""
+
+#: app/weather.cpp:71 app/weather.cpp:107
+#, kde-format
+msgid "Heavy rain"
+msgstr ""
+
+#: app/weather.cpp:74 app/weather.cpp:109
+#, kde-format
+msgid "Snow"
+msgstr ""
+
+#: app/weather.cpp:77
+#, kde-format
+msgid "Heavy snow"
+msgstr ""
+
+#: app/weather.cpp:80
+#, kde-format
+msgid "Showers"
+msgstr ""
+
+#: app/weather.cpp:82
+#, kde-format
+msgid "Heavy showers"
+msgstr ""
+
+#: app/weather.cpp:85
+#, kde-format
+msgid "Snow showers"
+msgstr ""
+
+#: app/weather.cpp:87 app/weather.cpp:104 app/weather.cpp:105
+#, kde-format
+msgid "Thunderstorms"
+msgstr ""
+
+#: app/weather.cpp:90
+#, kde-format
+msgid "Thunderstorms with hail"
+msgstr ""
+
+#: app/weather.cpp:101
+#, kde-format
+msgid "Unusual weather"
+msgstr ""
+
+#: app/weather.cpp:103
+#, kde-format
+msgid "Hail"
+msgstr ""
+
+#: app/weather.cpp:110
+#, kde-format
+msgid "Sleet"
+msgstr ""
+
+#: app/weather.cpp:112
+#, kde-format
+msgid "Windy"
+msgstr ""
+
+#: app/weather.cpp:113
+#, kde-format
+msgid "Windy and cloudy"
+msgstr ""
+
+#: app/weather.cpp:129
+#, kde-format
+msgctxt "temperature, such as 42°"
+msgid "%1°"
+msgstr ""
+
+#: app/weather.cpp:248
+#, kde-format
+msgid "No weather for this town just now."
+msgstr ""
+
+#: app/weather.cpp:272
+#, kde-format
+msgid "Sign in to Home Assistant in PlankSecurity first."
+msgstr ""
+
+#: app/weather.cpp:293
+#, kde-format
+msgid "Home Assistant didn't give a token. Sign in again in PlankSecurity."
+msgstr ""
+
+#: app/weather.cpp:323
+#, kde-format
+msgid "Home Assistant has no weather in %1."
 msgstr ""

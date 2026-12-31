@@ -7,7 +7,8 @@ import QtQuick.Window
 import io.github.plankstream.planksaver
 
 // The background part: when nothing has been pressed for a while, covers the screen with the clock, the
-// picture of the day, pictures from a folder or a fireplace. The first key, or moving the mouse, takes it away, and
+// picture of the day, pictures from a folder, a fireplace or waves of dots with the time, the weather
+// and what's on the media server. The first key, or moving the mouse, takes it away, and
 // that key does nothing else.
 Window {
     id: root
@@ -102,6 +103,8 @@ Window {
                 return Qt.resolvedUrl("FolderShow.qml");
             case Config.Fireplace:
                 return Qt.resolvedUrl("Fireplace.qml");
+            case Config.Waves:
+                return Qt.resolvedUrl("Waves.qml");
             }
             return "";
         }
@@ -109,7 +112,8 @@ Window {
 
     Clock {
         anchors.fill: parent
-        visible: root.visible && (!root.pictures || Config.clockOnPictures)
+        // Waves has its own clock, in the first box
+        visible: root.visible && (!root.pictures || (Config.clockOnPictures && Config.source !== Config.Waves))
         large: !root.pictures
     }
 }

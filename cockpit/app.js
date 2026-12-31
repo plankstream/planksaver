@@ -54,8 +54,8 @@ function writeIni(sections) {
         .join("\n");
 }
 
-function value(key, fallback) {
-    const found = settings.Saver?.[key];
+function value(key, fallback, section = "Saver") {
+    const found = settings[section]?.[key];
     return found === undefined ? fallback : found;
 }
 
@@ -65,10 +65,14 @@ function number(key, fallback, lowest, highest) {
 }
 
 // Saves one choice, keeping everything else in the file as it is
-async function save(key, newValue) {
+async function save(key, newValue, section = "Saver") {
+    await saveMany(section, { [key]: newValue });
+}
+
+async function saveMany(section, values) {
     try {
         settings = parseIni(await settingsFile.read());
-        settings.Saver = Object.assign({}, settings.Saver, { [key]: String(newValue) });
+        settings[section] = Object.assign({}, settings[section], Object.fromEntries(Object.entries(values).map(([k, v]) => [k, String(v)])));
         await settingsFile.replace(writeIni(settings));
         showAlert("Saved. It applies on the TV at once.", "success");
         setTimeout(() => { if ($("#alert").classList.contains("success")) $("#alert").hidden = true; }, 2500);
@@ -187,6 +191,85 @@ function textRow({ title, description = "", text, placeholder = "", list = null,
     return element("div", { class: "row" }, rowText(title, description), input);
 }
 
+// --- Waves: the weather -------------------------------------------------------------------------
+
+// Towns found for the name typed, to pick from
+let placeMatches = [];
+// Whether PlankSecurity is signed in to Home Assistant, as Waves uses its sign-in
+let homeAssistantSignedIn = false;
+
+async function checkHomeAssistant() {
+    try {
+        await cockpit.spawn(["test", "-s", `${user.home}/.config/planksecurity/account.json`]);
+        homeAssistantSignedIn = true;
+    } catch {
+        homeAssistantSignedIn = false;
+    }
+}
+
+// Towns by that name, from Open-Meteo's place search
+async function findPlaces(name) {
+    const body = await cockpit.http({ address: "geocoding-api.open-meteo.com", port: 443, tls: {} })
+        .get("/v1/search", { name, count: 8, language: (navigator.language || "en").split("-")[0], format: "json" });
+    return (JSON.parse(body).results || []).map(r => ({
+        name: r.name,
+        detail: [...new Set([r.admin1, r.country].filter(Boolean))].join(", "),
+        latitude: r.latitude,
+        longitude: r.longitude,
+    }));
+}
+
+async function choosePlace(place) {
+    placeMatches = [];
+    await saveMany("Weather", { Place: place.name, Latitude: place.latitude, Longitude: place.longitude });
+    await render();
+}
+
+function wavesRows() {
+    const weatherSource = value("Source", "openmeteo", "Weather") === "homeassistant" ? "homeassistant" : "openmeteo";
+    const rows = [
+        selectRow({ title: "Weather from", description: weatherSource === "openmeteo" ? "Free, with no account; it's told only where the town is"
+                        : "A weather entity in Home Assistant, using PlankSecurity's sign-in",
+                    options: [["openmeteo", "Open-Meteo"], ["homeassistant", "Home Assistant"]],
+                    selected: weatherSource, onChange: async w => { await save("Source", w, "Weather"); await render(); } }),
+    ];
+    if (weatherSource === "openmeteo") {
+        rows.push(textRow({ title: "Town", description: "Type your town or city and press Enter, then pick it if there are several",
+                            text: value("Place", "", "Weather"), placeholder: "Town or city",
+                            onChange: async name => {
+                                if (name.length === 0) return;
+                                try {
+                                    const found = await findPlaces(name);
+                                    if (found.length === 0) {
+                                        showAlert(`No town called ${name}. Try another spelling.`, "warning");
+                                    } else if (found.length === 1) {
+                                        await choosePlace(found[0]);
+                                    } else {
+                                        placeMatches = found;
+                                        await render();
+                                    }
+                                } catch (ex) {
+                                    showAlert(`Couldn't look for the town: ${ex.message || ex}`);
+                                }
+                            } }));
+        if (placeMatches.length > 0) {
+            rows.push(selectRow({ title: "Which one?", options: [[-1, "Pick one…"]].concat(placeMatches.map((p, i) => [i, `${p.name}, ${p.detail}`])),
+                                  selected: -1, onChange: i => { if (Number(i) >= 0) choosePlace(placeMatches[Number(i)]); } }));
+        }
+        rows.push(selectRow({ title: "Temperatures in", options: [["auto", "Automatic, from the region"], ["celsius", "Celsius"], ["fahrenheit", "Fahrenheit"]],
+                              selected: value("Units", "auto", "Weather"), onChange: u => save("Units", u, "Weather") }));
+    } else {
+        rows.push(textRow({ title: "Weather entity",
+                            description: homeAssistantSignedIn ? "Its entity ID in Home Assistant, such as weather.home"
+                                : "Sign in to Home Assistant in PlankSecurity on the TV first; Waves uses that sign-in",
+                            text: value("Entity", "", "Weather"), placeholder: "weather.home",
+                            onChange: e => save("Entity", e, "Weather") }));
+    }
+    rows.push(element("div", { class: "row" }, rowText("Newest and last watched",
+        "From your Jellyfin server, using Plank Stream's sign-in on the TV. Nothing is marked as played.")));
+    return rows;
+}
+
 async function render() {
     const isRunning = await running();
     $("#status").replaceChildren(
@@ -197,7 +280,7 @@ async function render() {
         buttonRow({ title: "Show it now", description: "Shows the screen saver on the TV at once; any key on the remote takes it away",
                     label: "Show", disabled: !isRunning, onClick: showNow }));
 
-    const source = number("Source", 1, 0, 3);
+    const source = number("Source", 1, 0, 4);
     const enabled = value("Enabled", "true") !== "false";
     const folder = value("Folder", "") || picturesFolder;
     const minutes = m => m === 1 ? "1 minute" : `${m} minutes`;
@@ -210,7 +293,7 @@ async function render() {
         selectRow({ title: "Starts after", description: "With nothing pressed on the remote, keyboard or mouse",
                     options: [...new Set([1, 5, 10, 15, 30, 60, number("Minutes", 10, 1, 240)])].sort((a, b) => a - b).map(m => [m, minutes(m)]),
                     selected: number("Minutes", 10, 1, 240), onChange: m => save("Minutes", m) }),
-        selectRow({ title: "Shows", options: [[0, "A clock"], [1, "The picture of the day"], [2, "Pictures from a folder"], [3, "A fireplace"]],
+        selectRow({ title: "Shows", options: [[0, "A clock"], [1, "The picture of the day"], [2, "Pictures from a folder"], [3, "A fireplace"], [4, "Waves, with the time, weather and media server"]],
                     selected: source, onChange: s => rerender("Source", s) }),
         source === 1 ? selectRow({ title: "Picture of the day from",
                     description: pictureOfTheDay ? "Today's picture, with its title and who took it"
@@ -233,7 +316,8 @@ async function render() {
         source === 2 ? element("datalist", { id: "folders" }, folders.map(f => element("option", { value: f }))) : null,
         source === 2 ? selectRow({ title: "Each picture shows for", options: [10, 30, 60, 300].map(s => [s, seconds(s)]),
                     selected: number("PictureSeconds", 30, 5, 3600), onChange: s => save("PictureSeconds", s) }) : null,
-        source !== 0 ? switchRow({ title: source === 3 ? "Clock by the fire" : "Clock on the pictures", description: "A small clock in the bottom right corner",
+        ...(source === 4 ? wavesRows() : []),
+        source !== 0 && source !== 4 ? switchRow({ title: source === 3 ? "Clock by the fire" : "Clock on the pictures", description: "A small clock in the bottom right corner",
                     checked: value("ClockOnPictures", "true") !== "false", onChange: on => save("ClockOnPictures", on ? "true" : "false") }) : null,
     ].filter(Boolean));
 }
@@ -249,7 +333,7 @@ async function load() {
         if (settingsFile) settingsFile.close();
         settingsFile = cockpit.file(`${user.home}/.config/planksaverrc`);
         settings = parseIni(await settingsFile.read());
-        await Promise.all([findFolders(), checkPictureOfTheDay()]);
+        await Promise.all([findFolders(), checkPictureOfTheDay(), checkHomeAssistant()]);
         await render();
         $("#content").hidden = false;
     } catch (ex) {

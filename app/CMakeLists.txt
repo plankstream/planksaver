@@ -6,10 +6,16 @@ qt_add_executable(planksaver
     config.h
     idle.cpp
     idle.h
+    mediaserver.cpp
+    mediaserver.h
+    net.cpp
+    net.h
     overlay.cpp
     overlay.h
     pictures.cpp
     pictures.h
+    weather.cpp
+    weather.h
 )
 
 ecm_add_qml_module(planksaver
@@ -29,6 +35,7 @@ ecm_target_qml_sources(planksaver SOURCES
     qml/Main.qml
     qml/Saver.qml
     qml/SettingsPage.qml
+    qml/Waves.qml
 )
 
 # Picture of the Day comes from Plasma's own wallpaper, when it's installed (kdeplasma6-addons), so this
@@ -54,6 +61,12 @@ qt_add_shaders(planksaver "fireplace-shaders"
     FILES fireplace/fire.frag
 )
 
+# Waves: the dots, drawn by the graphics chip
+qt_add_shaders(planksaver "waves-shaders"
+    PREFIX "/"
+    FILES waves/waves.frag
+)
+
 qt_add_resources(planksaver "icon"
     PREFIX "/"
     BASE ".."
@@ -68,6 +81,7 @@ target_link_libraries(planksaver PRIVATE
     Qt::Core
     Qt::DBus
     Qt::Gui
+    Qt::Network
     Qt::Qml
     Qt::Quick
     Qt::QuickControls2

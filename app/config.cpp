@@ -86,7 +86,7 @@ void Config::setMinutes(int value)
 
 Config::Source Config::source() const
 {
-    return Source(qBound(0, m_settings.value(u"Saver/Source"_s, int(PictureOfTheDay)).toInt(), 3));
+    return Source(qBound(0, m_settings.value(u"Saver/Source"_s, int(PictureOfTheDay)).toInt(), 4));
 }
 
 void Config::setSource(Source value)
@@ -135,6 +135,74 @@ bool Config::clockOnPictures() const
 void Config::setClockOnPictures(bool value)
 {
     setValue(u"Saver/ClockOnPictures"_s, value);
+}
+
+QString Config::weatherSource() const
+{
+    return m_settings.value(u"Weather/Source"_s).toString() == u"homeassistant"_s ? u"homeassistant"_s : u"openmeteo"_s;
+}
+
+void Config::setWeatherSource(const QString &value)
+{
+    setValue(u"Weather/Source"_s, value);
+}
+
+QString Config::weatherPlace() const
+{
+    return m_settings.value(u"Weather/Place"_s).toString();
+}
+
+double Config::weatherLatitude() const
+{
+    return m_settings.value(u"Weather/Latitude"_s).toDouble();
+}
+
+double Config::weatherLongitude() const
+{
+    return m_settings.value(u"Weather/Longitude"_s).toDouble();
+}
+
+bool Config::hasWeatherPlace() const
+{
+    return m_settings.contains(u"Weather/Latitude"_s) && m_settings.contains(u"Weather/Longitude"_s);
+}
+
+void Config::setWeatherPlace(const QString &name, double latitude, double longitude)
+{
+    m_settings.setValue(u"Weather/Place"_s, name);
+    m_settings.setValue(u"Weather/Latitude"_s, latitude);
+    m_settings.setValue(u"Weather/Longitude"_s, longitude);
+    m_settings.sync();
+    watch();
+    Q_EMIT changed();
+}
+
+QString Config::weatherUnits() const
+{
+    const QString units = m_settings.value(u"Weather/Units"_s).toString();
+    return units == u"celsius"_s || units == u"fahrenheit"_s ? units : u"auto"_s;
+}
+
+void Config::setWeatherUnits(const QString &value)
+{
+    setValue(u"Weather/Units"_s, value);
+}
+
+QString Config::weatherEntity() const
+{
+    return m_settings.value(u"Weather/Entity"_s).toString();
+}
+
+void Config::setWeatherEntity(const QString &value)
+{
+    setValue(u"Weather/Entity"_s, value);
+}
+
+QString Config::weatherSettings() const
+{
+    return QStringList{weatherSource(), weatherPlace(), QString::number(weatherLatitude()), QString::number(weatherLongitude()), weatherUnits(),
+                       weatherEntity()}
+        .join(u'|');
 }
 
 bool Config::bigscreenSession() const
