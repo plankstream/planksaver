@@ -9,8 +9,9 @@ import org.kde.kirigami as Kirigami
 import io.github.plankstream.planksaver
 
 // Waves of glowing dots, with four boxes across the screen: the time and date, the weather, what's
-// newest on the media server and what was watched last, along the bottom or across the middle. The boxes shift a little each minute, so
-// nothing stays on one spot long enough to mark the screen.
+// newest on the media server and what was watched last, along the bottom or across the middle. They slide in
+// one at a time, stay three minutes, slide away and come back, and shift a little each minute, so nothing
+// stays on one spot long enough to mark the screen.
 Item {
     id: root
 
@@ -34,12 +35,87 @@ Item {
         media.refresh();
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: {
+        refresh();
+        slides.restart();
+    }
     onVisibleChanged: {
         if (visible) {
             now = new Date();
             refresh();
+            slides.restart();
+        } else {
+            slides.stop();
         }
+    }
+
+    // The boxes come in from the right one at a time, with a small bounce, stay three minutes, leave to
+    // the left one at a time, and come back after 15 seconds
+    readonly property int stayMs: 3 * 60 * 1000
+    readonly property int awayMs: 15 * 1000
+    readonly property var slidingBoxes: [timeBox, weatherBox, newestBox, watchedBox]
+
+    // A small bounce of the same size whatever the screen: a little past its place, then back
+    component SlideIn: SequentialAnimation {
+        property int order
+        PauseAnimation { duration: order * 350 }
+        NumberAnimation {
+            target: root.slidingBoxes[order]
+            property: "slide"
+            to: -root.unit * 28
+            duration: 750
+            easing.type: Easing.OutCubic
+        }
+        NumberAnimation {
+            target: root.slidingBoxes[order]
+            property: "slide"
+            to: 0
+            duration: 350
+            easing.type: Easing.OutBack
+            easing.overshoot: 2
+        }
+    }
+    // A little step back to the right first, then away to the left
+    component SlideOut: SequentialAnimation {
+        property int order
+        PauseAnimation { duration: order * 250 }
+        NumberAnimation {
+            target: root.slidingBoxes[order]
+            property: "slide"
+            to: root.unit * 20
+            duration: 220
+            easing.type: Easing.OutSine
+        }
+        NumberAnimation {
+            target: root.slidingBoxes[order]
+            property: "slide"
+            to: -root.width
+            duration: 650
+            easing.type: Easing.InCubic
+        }
+    }
+
+    SequentialAnimation {
+        id: slides
+        loops: Animation.Infinite
+
+        ScriptAction {
+            script: root.slidingBoxes.forEach(box => box.slide = root.width)
+        }
+        ParallelAnimation {
+            SlideIn { order: 0 }
+            SlideIn { order: 1 }
+            SlideIn { order: 2 }
+            SlideIn { order: 3 }
+        }
+        PauseAnimation { duration: root.stayMs }
+        ParallelAnimation {
+            SlideOut { order: 0 }
+            SlideOut { order: 1 }
+            SlideOut { order: 2 }
+            SlideOut { order: 3 }
+        }
+        PauseAnimation { duration: root.awayMs }
     }
 
     Timer {
@@ -117,6 +193,7 @@ Item {
 
         // The time and date
         Box {
+            id: timeBox
             heading: root.now.toLocaleDateString(Qt.locale(), "dddd")
 
             ColumnLayout {
@@ -146,6 +223,7 @@ Item {
 
         // The weather
         Box {
+            id: weatherBox
             heading: weather.ready && weather.place.length > 0 ? weather.place : i18n("Weather")
 
             RowLayout {
@@ -200,6 +278,7 @@ Item {
 
         // What's newest on the server
         MediaBox {
+            id: newestBox
             heading: media.serverName.length > 0 ? i18n("New on %1", media.serverName) : i18n("Newest")
             item: media.newest
             empty: i18n("Nothing on the server yet.")
@@ -207,6 +286,7 @@ Item {
 
         // What was watched last
         MediaBox {
+            id: watchedBox
             heading: i18n("Last watched")
             item: media.lastWatched
             empty: i18n("Nothing watched yet.")
@@ -218,12 +298,15 @@ Item {
         id: box
 
         property string heading
+        // How far it's slid from its place: off to the right at first
+        property real slide: root.width
         default property alias content: inside.data
 
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: 1
         radius: root.unit * 18
+        transform: Translate { x: box.slide }
         color: Qt.rgba(0.02, 0.04, 0.1, 0.74)
         border.width: Math.max(1, root.unit)
         border.color: Qt.rgba(1, 1, 1, 0.12)
