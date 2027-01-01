@@ -1,5 +1,7 @@
 qt_add_executable(planksaver
     main.cpp
+    appupdate.cpp
+    appupdate.h
     translations.cpp
     translations.h
     config.cpp

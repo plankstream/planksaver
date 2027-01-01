@@ -52,6 +52,8 @@ Open **PlankSaver** from the launcher.
 
 The choices are kept in `~/.config/planksaverrc`.
 
+After PlankSaver is updated, the part running in the background starts again as the new version by itself, once the screen saver isn't showing, so a new choice works without signing in again.
+
 ## Installing on openSUSE
 
 ```

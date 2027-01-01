@@ -33,6 +33,21 @@ Window {
         Idle.shown = false;
     }
 
+    // After PlankSaver itself has been updated, the new version takes over, but never while it shows
+    function restartIfUpdated(): void {
+        if (AppUpdate.updated && !visible) {
+            AppUpdate.restart();
+        }
+    }
+    onVisibleChanged: restartIfUpdated()
+
+    Connections {
+        target: AppUpdate
+        function onUpdatedChanged(): void {
+            root.restartIfUpdated();
+        }
+    }
+
     function settled(): bool {
         return Date.now() - shownAt > 800;
     }
