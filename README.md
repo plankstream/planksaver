@@ -59,7 +59,7 @@ After PlankSaver is updated, the part running in the background starts again as 
 ```
 sudo zypper ar -f https://download.opensuse.org/repositories/home:nhaas1234:PlankStream/openSUSE_Tumbleweed/ plank-stream
 sudo zypper ref
-sudo zypper in planksaver
+sudo zypper in plasma6-bigscreen planksaver
 ```
 
 On Slowroll, use `openSUSE_Slowroll` in the address instead. It starts by itself at the next sign-in to Plasma Bigscreen; opening **PlankSaver** from the launcher starts it at once.
