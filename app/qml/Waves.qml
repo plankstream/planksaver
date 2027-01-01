@@ -9,7 +9,7 @@ import org.kde.kirigami as Kirigami
 import io.github.plankstream.planksaver
 
 // Waves of glowing dots, with four boxes across the screen: the time and date, the weather, what's
-// newest on the media server and what was watched last. The boxes shift a little each minute, so
+// newest on the media server and what was watched last, along the bottom or across the middle. The boxes shift a little each minute, so
 // nothing stays on one spot long enough to mark the screen.
 Item {
     id: root
@@ -96,8 +96,8 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.horizontalCenterOffset: shiftX
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.unit * 110 + shiftY
+        // Along the bottom, or across the middle
+        y: (Config.waveBoxes === "middle" ? (parent.height - height) / 2 : parent.height - height - root.unit * 110) + shiftY
         width: parent.width - root.unit * 160
         height: root.unit * 300
         spacing: root.unit * 32
@@ -224,7 +224,7 @@ Item {
         Layout.fillHeight: true
         Layout.preferredWidth: 1
         radius: root.unit * 18
-        color: Qt.rgba(0.02, 0.04, 0.1, 0.62)
+        color: Qt.rgba(0.02, 0.04, 0.1, 0.74)
         border.width: Math.max(1, root.unit)
         border.color: Qt.rgba(1, 1, 1, 0.12)
 

@@ -137,6 +137,16 @@ void Config::setClockOnPictures(bool value)
     setValue(u"Saver/ClockOnPictures"_s, value);
 }
 
+QString Config::waveBoxes() const
+{
+    return m_settings.value(u"Waves/Boxes"_s).toString() == u"middle"_s ? u"middle"_s : u"bottom"_s;
+}
+
+void Config::setWaveBoxes(const QString &value)
+{
+    setValue(u"Waves/Boxes"_s, value);
+}
+
 QString Config::weatherSource() const
 {
     return m_settings.value(u"Weather/Source"_s).toString() == u"homeassistant"_s ? u"homeassistant"_s : u"openmeteo"_s;

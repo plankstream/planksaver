@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planksaver\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:39-0800\n"
+"POT-Creation-Date: 2026-12-31 15:37-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -271,158 +271,173 @@ msgstr[1] ""
 
 #: app/qml/SettingsPage.qml:207
 #, kde-format
-msgid "Weather from"
+msgid "Boxes"
 msgstr ""
 
 #: app/qml/SettingsPage.qml:208
+#, kde-format
+msgid "Along the bottom"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:208
+#, kde-format
+msgid "Across the middle"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:219
+#, kde-format
+msgid "Weather from"
+msgstr ""
+
+#: app/qml/SettingsPage.qml:220
 #, kde-format
 msgid "Open-Meteo (free, no account)"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:208
+#: app/qml/SettingsPage.qml:220
 #, kde-format
 msgid "Home Assistant"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:223
+#: app/qml/SettingsPage.qml:235
 #, kde-format
 msgid "Town"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:224
+#: app/qml/SettingsPage.qml:236
 #, kde-format
 msgid "Not chosen yet"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:234
+#: app/qml/SettingsPage.qml:246
 #, kde-format
 msgid "Temperatures in"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:235
+#: app/qml/SettingsPage.qml:247
 #, kde-format
 msgid "Automatic, from the region"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:235
+#: app/qml/SettingsPage.qml:247
 #, kde-format
 msgid "Celsius"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:235
+#: app/qml/SettingsPage.qml:247
 #, kde-format
 msgid "Fahrenheit"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:245
+#: app/qml/SettingsPage.qml:257
 #, kde-format
 msgid "Weather entity"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:262
+#: app/qml/SettingsPage.qml:274
 #, kde-format
 msgid ""
 "PlankSaver uses PlankSecurity's sign-in to Home Assistant. Sign in there "
 "first, then come back here."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:264
+#: app/qml/SettingsPage.qml:276
 #, kde-format
 msgid "Looking for weather entities in Home Assistant…"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:271
+#: app/qml/SettingsPage.qml:283
 #, kde-format
 msgid "your media server"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:271
+#: app/qml/SettingsPage.qml:283
 #, kde-format
 msgid ""
 "What's new and what you watched last come from %1, using Plank Stream's sign-"
 "in."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:272
+#: app/qml/SettingsPage.qml:284
 #, kde-format
 msgid ""
 "To see what's new and what you watched last, sign in to your media server in "
 "Plank Stream's settings."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:282
+#: app/qml/SettingsPage.qml:294
 #, kde-format
 msgid "Clock by the fire"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:282
+#: app/qml/SettingsPage.qml:294
 #, kde-format
 msgid "Clock on the pictures"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:290 app/qml/SettingsPage.qml:299
+#: app/qml/SettingsPage.qml:302 app/qml/SettingsPage.qml:311
 #, kde-format
 msgid "Language"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:295
+#: app/qml/SettingsPage.qml:307
 #, kde-format
 msgctxt "@item:inlistbox language"
 msgid "System language"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:305
+#: app/qml/SettingsPage.qml:317
 #, kde-format
 msgid ""
 "To add a language, put its translation (such as de.po) in %1 and restart "
 "PlankSaver. The screen saver changes from the next sign-in."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:314
+#: app/qml/SettingsPage.qml:326
 #, kde-format
 msgid "Restart to change the language"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:322
+#: app/qml/SettingsPage.qml:334
 #, kde-format
 msgid "Done"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:323
+#: app/qml/SettingsPage.qml:335
 #, kde-format
 msgid "Your choices are saved as you make them."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:331
+#: app/qml/SettingsPage.qml:343
 #, kde-format
 msgid "Another folder"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:347
+#: app/qml/SettingsPage.qml:359
 #, kde-format
 msgid ""
 "The folder's full path on this computer, such as a network share mounted at /"
 "mnt/photos. Its folders inside are included."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:376
+#: app/qml/SettingsPage.qml:388
 #, kde-format
 msgid "Your town"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:392
+#: app/qml/SettingsPage.qml:404
 #, kde-format
 msgid ""
 "Type the name of your town or city, then pick it from the list. The weather "
 "comes from Open-Meteo, which is told only where the town is."
 msgstr ""
 
-#: app/qml/SettingsPage.qml:398
+#: app/qml/SettingsPage.qml:410
 #, kde-format
 msgid "Town or city"
 msgstr ""
 
-#: app/qml/SettingsPage.qml:406
+#: app/qml/SettingsPage.qml:418
 #, kde-format
 msgid "Looking…"
 msgstr ""

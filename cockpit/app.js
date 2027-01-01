@@ -228,6 +228,9 @@ async function choosePlace(place) {
 function wavesRows() {
     const weatherSource = value("Source", "openmeteo", "Weather") === "homeassistant" ? "homeassistant" : "openmeteo";
     const rows = [
+        selectRow({ title: "Boxes", description: "Where the time, weather and media server boxes are on the screen",
+                    options: [["bottom", "Along the bottom"], ["middle", "Across the middle"]],
+                    selected: value("Boxes", "bottom", "Waves") === "middle" ? "middle" : "bottom", onChange: b => save("Boxes", b, "Waves") }),
         selectRow({ title: "Weather from", description: weatherSource === "openmeteo" ? "Free, with no account; it's told only where the town is"
                         : "A weather entity in Home Assistant, using PlankSecurity's sign-in",
                     options: [["openmeteo", "Open-Meteo"], ["homeassistant", "Home Assistant"]],

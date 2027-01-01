@@ -198,6 +198,18 @@ BigscreenUI.ScrollablePage {
             onActivated: index => Config.pictureSeconds = choices[index]
         }
         BigscreenUI.ComboBoxDelegate {
+            readonly property var choices: ["bottom", "middle"]
+            Layout.fillWidth: true
+            smallDescription: false
+            visible: Config.source === Config.Waves
+            enabled: Config.enabled
+            icon.name: "view-split-top-bottom"
+            text: i18n("Boxes")
+            model: [i18n("Along the bottom"), i18n("Across the middle")]
+            currentIndex: Math.max(0, choices.indexOf(Config.waveBoxes))
+            onActivated: index => Config.waveBoxes = choices[index]
+        }
+        BigscreenUI.ComboBoxDelegate {
             readonly property var choices: ["openmeteo", "homeassistant"]
             Layout.fillWidth: true
             smallDescription: false

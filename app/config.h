@@ -49,6 +49,8 @@ private:
     Q_PROPERTY(QString weatherUnits READ weatherUnits WRITE setWeatherUnits NOTIFY changed)
     // Home Assistant's weather entity, such as weather.forecast_home
     Q_PROPERTY(QString weatherEntity READ weatherEntity WRITE setWeatherEntity NOTIFY changed)
+    // Where the boxes in Waves are: bottom or middle
+    Q_PROPERTY(QString waveBoxes READ waveBoxes WRITE setWaveBoxes NOTIFY changed)
     // Whether this is Plasma Bigscreen
     Q_PROPERTY(bool bigscreenSession READ bigscreenSession CONSTANT)
 
@@ -69,6 +71,8 @@ public:
     void setPictureSeconds(int value);
     bool clockOnPictures() const;
     void setClockOnPictures(bool value);
+    QString waveBoxes() const;
+    void setWaveBoxes(const QString &value);
     QString weatherSource() const;
     void setWeatherSource(const QString &value);
     QString weatherPlace() const;
